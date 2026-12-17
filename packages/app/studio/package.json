@@ -12,6 +12,7 @@
     "test": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
+    "@mcp-b/global": "^6.2.0",
     "@opendaw/lib-box": "^0.0.105",
     "@opendaw/lib-dom": "^0.0.96",
     "@opendaw/lib-dsp": "^0.0.102",
@@ -40,6 +41,7 @@
     "monaco-editor": "^0.54.0"
   },
   "devDependencies": {
+    "@mcp-b/webmcp-local-relay": "^6.2.0",
     "@opendaw/eslint-config": "^0.0.28",
     "@opendaw/typescript-config": "^0.0.32",
     "@types/node": "^22.15.18",

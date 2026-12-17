@@ -182,6 +182,7 @@ export const boot = async ({workersUrl, workletsUrl, wasmProcessorUrl, wasmOffli
     })
     StorageFull.install(service.assetCache, () => StorageUsage.refresh().finally())
     replaceChildren(surface.ground, App(service))
+    if (import.meta.env.DEV) {import("@/webmcp/WebMcp").then(({WebMcp}) => WebMcp.install(service)).catch(error => console.warn("[webmcp]", error))}
     Tour.install(service)
     AnimationFrame.start(window)
     installCursors()
