@@ -1,0 +1,20 @@
+{
+  "name": "opendaw-webmcp-server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless stdio MCP server for the openDAW WebMCP prototype",
+  "scripts": {
+    "start": "node --experimental-strip-types server.ts",
+    "demo": "node --experimental-strip-types demo.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "playwright": "^1.56.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.18",
+    "typescript": "^5.9.2"
+  }
+}
