@@ -17,6 +17,7 @@ import {SetUnit} from "./tools/SetUnit"
 import {GetInstrument} from "./tools/GetInstrument"
 import {SetInstrument} from "./tools/SetInstrument"
 import {ExportMidi} from "./tools/ExportMidi"
+import {SaveProject} from "./tools/SaveProject"
 
 type ModelContextTool = {
     name: string
@@ -57,6 +58,7 @@ export namespace WebMcp {
             GetInstrument.tool(host),
             SetInstrument.tool(host),
             History.tool(service),
+            SaveProject.tool(service),
             Transport.tool(service),
             Render.tool(host),
             ExportMidi.tool(host)

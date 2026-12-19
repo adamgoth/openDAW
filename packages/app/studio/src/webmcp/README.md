@@ -54,6 +54,7 @@ swapped to.
 | Tool | What it does | Inputs |
 |---|---|---|
 | `history` | Undo or redo steps, or read whether either is possible. Shared with the user's own edits | `action`, `steps` |
+| `save_project` | Saves to the browser's project storage, like Cmd+S. A never-saved project needs `name`. Not an undo step | `name` |
 | `transport` | Play (optionally from a bar), stop, seek, or read the state | `action`, `bar` |
 | `export_midi` | Writes every unit as one multitrack MIDI file (format 1, 960 ticks per beat, lossless) with tempo, signature and track names. Loops are written out, muted regions skipped, muted units kept unless `includeMuted: false`. Playfield drums go to channel 10 with General MIDI notes unless `drums: "keep"` | `fileName`, `includeMuted`, `drums`, `uploadUrl` |
 
@@ -65,7 +66,7 @@ The headless server adds `render_to_file`, which writes the mixdown and stems as
 
 ## Working with a visible tab
 
-- Editing any module imported by `WebMcp.ts` hot-reloads the page and closes the project. Save it first (Cmd+S),
+- Editing any module imported by `WebMcp.ts` hot-reloads the page and closes the project. Call `save_project` first,
   then reopen the project from the start page. New files that nothing imports yet do not reload.
 - The first call right after a reload can still answer "no project open". Call again.
 
