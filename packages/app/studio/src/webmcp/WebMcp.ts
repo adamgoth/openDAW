@@ -8,6 +8,7 @@ import {EditNotes} from "./tools/EditNotes"
 import {EditRegion} from "./tools/EditRegion"
 import {GetRegionNotes} from "./tools/GetRegionNotes"
 import {History} from "./tools/History"
+import {ImportMidi} from "./tools/ImportMidi"
 import {GetProjectState} from "./tools/GetProjectState"
 import {Transport} from "./tools/Transport"
 import {Render} from "./tools/Render"
@@ -46,6 +47,7 @@ export namespace WebMcp {
             SetTempo.tool(host),
             AddNotes.tool(host),
             AddDrums.tool(host),
+            ImportMidi.tool(host),
             EditNotes.tool(host),
             EditRegion.tool(host),
             SetUnit.tool(host),

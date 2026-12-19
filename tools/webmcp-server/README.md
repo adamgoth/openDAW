@@ -5,6 +5,7 @@ studio in headless Chromium, exposes the page's WebMCP tools (`packages/app/stud
 and adds `render_to_file`.
 
 Prototype. The tools are only registered in the dev build.
+Every tool is documented in `packages/app/studio/src/webmcp/README.md`.
 
 ## Setup
 
