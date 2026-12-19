@@ -23,6 +23,7 @@ Prototype. Every tool is listed below; keep this file in step with `WebMcp.ts`.
 |---|---|---|
 | `get_project_state` | Tempo, signature, loop, every unit with instrument, volume, mute and solo, its tracks and regions (bar, length, loop length, note count, pitch range), transport state | none |
 | `get_region_notes` | Every note of a region as `[pitch, startBeat, durationBeats, velocity]`, sorted by start | `region` |
+| `get_instrument` | Every setting of a unit's instrument as path → value, e.g. `lfo.rate`, `release`, `oscillators.0.waveform` | `track` |
 | `render` | Offline render of the project. Returns peak dB, RMS dB and RMS dB per bar, never audio. −120 dB is silence | `fromBar`, `bars`, `stems` |
 
 ### Writing notes and regions
@@ -39,8 +40,14 @@ Prototype. Every tool is listed below; keep this file in step with `WebMcp.ts`.
 
 | Tool | What it does | Inputs |
 |---|---|---|
+| `set_instrument` | Sets instrument settings by path (see `get_instrument`), clamped to each range, and can swap the instrument (Vaporisateur, Neon, Tubular, Cubed) first | `track`, `settings`, `instrument` |
 | `set_unit` | Fader volume in dB, panning, mute, solo | `track`, `volumeDb`, `panning`, `mute`, `solo` |
 | `set_tempo` | Project bpm and time signature | `bpm`, `timeSignature` |
+
+Instrument notes: waveforms are 0 sine, 1 triangle, 2 saw, 3 square. On Vaporisateur `lfo.targetVolume` is tremolo,
+`lfo.targetTune` vibrato and `lfo.targetCutoff` filter modulation. Its LFO rate is in Hz and restarts on every note, so
+16th notes are bpm / 15 Hz; `lfo.sync` is stored but has no effect. Korpus cannot be scripted yet, so it cannot be
+swapped to.
 
 ### Project, playback and files
 

@@ -14,6 +14,8 @@ import {Transport} from "./tools/Transport"
 import {Render} from "./tools/Render"
 import {SetTempo} from "./tools/SetTempo"
 import {SetUnit} from "./tools/SetUnit"
+import {GetInstrument} from "./tools/GetInstrument"
+import {SetInstrument} from "./tools/SetInstrument"
 
 type ModelContextTool = {
     name: string
@@ -51,6 +53,8 @@ export namespace WebMcp {
             EditNotes.tool(host),
             EditRegion.tool(host),
             SetUnit.tool(host),
+            GetInstrument.tool(host),
+            SetInstrument.tool(host),
             History.tool(service),
             Transport.tool(service),
             Render.tool(host)
