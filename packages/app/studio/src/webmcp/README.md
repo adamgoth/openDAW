@@ -55,6 +55,10 @@ swapped to.
 |---|---|---|
 | `history` | Undo or redo steps, or read whether either is possible. Shared with the user's own edits | `action`, `steps` |
 | `transport` | Play (optionally from a bar), stop, seek, or read the state | `action`, `bar` |
+| `export_midi` | Writes every unit as one multitrack MIDI file (format 1, 960 ticks per beat, lossless) with tempo, signature and track names. Loops are written out, muted regions skipped, muted units kept unless `includeMuted: false`. Playfield drums go to channel 10 with General MIDI notes unless `drums: "keep"` | `fileName`, `includeMuted`, `drums`, `uploadUrl` |
+
+`export_midi` downloads through the browser by default. Some browsers drop downloads that no click started, so an agent
+should pass `uploadUrl`: the page `PUT`s the file there, e.g. to a local server with CORS that writes it to disk.
 
 The headless server adds `render_to_file`, which writes the mixdown and stems as WAV files (see
 `tools/webmcp-server/README.md`).

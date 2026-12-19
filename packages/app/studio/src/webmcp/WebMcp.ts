@@ -16,6 +16,7 @@ import {SetTempo} from "./tools/SetTempo"
 import {SetUnit} from "./tools/SetUnit"
 import {GetInstrument} from "./tools/GetInstrument"
 import {SetInstrument} from "./tools/SetInstrument"
+import {ExportMidi} from "./tools/ExportMidi"
 
 type ModelContextTool = {
     name: string
@@ -57,7 +58,8 @@ export namespace WebMcp {
             SetInstrument.tool(host),
             History.tool(service),
             Transport.tool(service),
-            Render.tool(host)
+            Render.tool(host),
+            ExportMidi.tool(host)
         ]
         const controller = new AbortController()
         for (const {name, description, readOnly, inputSchema, execute} of tools) {
